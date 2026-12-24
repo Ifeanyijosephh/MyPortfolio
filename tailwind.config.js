@@ -1,3 +1,5 @@
+import textShadow from 'tailwindcss-textshadow'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
@@ -22,5 +24,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-textshadow')],
+  plugins: [textShadow],
 }

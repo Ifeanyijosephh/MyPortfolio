@@ -1,30 +1,44 @@
-function CtaButton({ className, href, label }) {
-    return (
-        <a className={className} href={href}>{label}</a>
-    )
+import { ArrowDown, Mail, MapPin } from 'lucide-react'
+import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6'
+import Computer from './Computer'
+
+// Keep the complete text in the layout while each character appears.
+function TypedText({ children, start, speed }) {
+  return (
+    <span className="typed">
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true">
+        {Array.from(children, (char, index) => (
+          <span key={index} className="letter" style={{ animationDelay: `${start + speed * index}ms` }}>
+            {char}
+          </span>
+        ))}
+      </span>
+    </span>
+  )
 }
 
-function Hero() {
-    return (
-        <>
-            <section id='heroSection' className='w-full text-center pt-[clamp(100px,20vh,150px)] px-4'>
-                <p className='text-cyan-300'> &lt; Hello, I'm </p>
-                <h1 id='myName' className='text-2xl md:text-3xl font-bold text-blue-500 pt-3 pb-2'
-                style={{ textShadow: '0 0 20px #71b1fc, 0 0 40px #60a5fa, 0 0 80px #1f71f7' }}
-                 > Ifeanyi </h1>
-                <p id='mySkill' className='text-cyan-400 text-xl font-bold pt-3 pb-4'> A MERN Stack  <br /> Software Developer /&gt;</p>
-                <p id='heroIntro' className='text-cyan-500 pt-4 text-sm leading-relaxed'> I design and build, modern, responsive, and user-focused websites that works seamlessly.  <br />
-                From concept to code, i turn ideas into functional, engaging, and high performing web experiences. <br />
-                <span className='font-bold'>Your Vision, My Code. Let's create something expectional.</span></p><br/>
-                <div className='flex justify-center gap-4'>
-
-                <CtaButton className='bg-blue-600 text-white text-center text-sm font-semi-bold p-2 rounded-[0.7rem]' href='#projectSection' label='View My Projects' />
-                <CtaButton className='bg-transparent border-2 border-cyan-400 text-sm text-white text-center font-bold p-2 rounded-[0.7rem]' href='#contactSection' label='Get in Touch' />
-                
-                </div>
-            </section>
-        </>
-    )
+export default function Hero() {
+  return (
+    <section id="heroSection" className="hero wrap">
+      <div>
+        <h1><TypedText start={0} speed={48}>Ifeanyi Joseph.</TypedText></h1>
+        <p className="role"><TypedText start={750} speed={36}>Full-stack Developer</TypedText></p>
+        <p className="intro"><TypedText start={1500} speed={14}>I build responsive websites and web apps with React, TypeScript, and Node.js.</TypedText></p>
+        <div className="actions">
+          <a className="button" href="#projectSection">View projects <ArrowDown size={18}/></a>
+          <a className="button outline" href="#contactSection"><Mail size={18} strokeWidth={2.7}/> Get in touch</a>
+        </div>
+        <div className="socials">
+          <a href="https://github.com/ifeanyijosephh" aria-label="GitHub"><FaGithub/></a>
+          <a href="https://www.linkedin.com/in/ifeanyichukwu-joseph-orji-234826360/" aria-label="LinkedIn"><FaLinkedin/></a>
+          <a href="https://x.com/ifeanyiijosephh" aria-label="X">
+            <FaXTwitter/>
+          </a>
+          <span><MapPin size={16} strokeWidth={2.7}/> Nigeria</span>
+        </div>
+      </div>
+      <Computer/>
+    </section>
+  )
 }
-
-export default Hero
