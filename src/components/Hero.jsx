@@ -25,11 +25,11 @@ export default function Hero() {
         <h1><TypedText start={0} speed={48}>Ifeanyi Joseph.</TypedText></h1>
         <p className="role"><TypedText start={750} speed={36}>Full-stack Developer</TypedText></p>
         <p className="intro"><TypedText start={1500} speed={14}>I build responsive websites and web apps with React, TypeScript, and Node.js.</TypedText></p>
-        <div className="actions">
+        <div className="actions" data-aos="rise" data-aos-once="true">
           <a className="button" href="#projectSection">View projects <ArrowDown size={18}/></a>
           <a className="button outline" href="#contactSection"><Mail size={18} strokeWidth={2.7}/> Get in touch</a>
         </div>
-        <div className="socials">
+        <div className="socials" data-aos="rise" data-aos-once="true">
           <a href="https://github.com/ifeanyijosephh" aria-label="GitHub"><FaGithub/></a>
           <a href="https://www.linkedin.com/in/ifeanyichukwu-joseph-orji-234826360/" aria-label="LinkedIn"><FaLinkedin/></a>
           <a href="https://x.com/ifeanyiijosephh" aria-label="X">
@@ -38,7 +38,9 @@ export default function Hero() {
           <span><MapPin size={16} strokeWidth={2.7}/> Nigeria</span>
         </div>
       </div>
-      <Computer/>
+      <div className="illustration" data-aos="pop" data-aos-once="true">
+        <Computer/>
+      </div>
     </section>
   )
 }

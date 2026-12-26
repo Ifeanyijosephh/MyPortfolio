@@ -4,10 +4,10 @@ import portrait from '../../images/profile.png'
 export default function About() {
   return (
     <>
-      <section id="aboutSection" className="wrap about" data-aos="rise">
+      <section id="aboutSection" className="wrap about" data-aos="lift">
         <div className="about-card">
           <div className="identity">
-            <img src={portrait} width="80" height="80" alt="Ifeanyi Joseph"/>
+            <img data-aos="pop" src={portrait} width="80" height="80" alt="Ifeanyi Joseph"/>
             <h2>About me<span>.</span></h2>
           </div>
           <div>

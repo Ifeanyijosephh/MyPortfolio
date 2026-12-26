@@ -110,7 +110,8 @@ h1 { font-size: min(5.26vw,72px); color: #67a4ff; text-shadow: 0 0 28px #276ff78
 .socials a { display: flex; padding: 4px 0 }
 .socials a svg { width: 24px; height: 24px }
 .socials span { font-size: 14px; gap: 6px; padding-left: 20px; border-left: 1px solid #2a4969 }
-.computer { width: 104%; margin-left: -2% }
+.illustration { width: 100% }
+.computer { display: block; width: 104%; margin-left: -2% }
 .block, footer { border-top: 1px solid var(--rule); padding: 60px 0 }
 h2 { font-size: clamp(34px,3.4vw,48px); letter-spacing: -.06em; font-weight: 690 }
 h3 { font-size: clamp(21px,2vw,28px); letter-spacing: -.045em }
@@ -174,7 +175,8 @@ footer a { gap: 8px }
   .intro { max-width: 490px }
   .actions { gap: 10px; margin: 24px 0 }
   .actions a { padding: 0 2.8vw; font-size: min(3.45vw,15px); gap: 7px; min-height: 46px }
-  .computer { width: min(94%,410px); margin: 22px 0 0 }
+  .illustration { width: min(94%,410px); margin-top: 22px }
+  .computer { width: 100%; margin: 0 }
   .block { padding: 40px 0 }
   .about { padding-bottom: 44px }
   .about-card { grid-template-columns: 1fr; padding: 28px 20px; font-size: 15px }
@@ -231,15 +233,30 @@ footer a { gap: 8px }
 .letter { animation: type-letter 1ms step-end backwards }
 @keyframes type-letter { from { opacity: 0 } to { opacity: 1 } }
 
+/* AOS controls visibility. Keyframes also play for elements already in view on load. */
+@keyframes reveal {
+  from { opacity: 0; transform: var(--entrance) }
+  to { opacity: 1; transform: none }
+}
 @media (prefers-reduced-motion: no-preference) {
-  [data-aos="rise"].aos-init {
-    transition: opacity .6s ease-out, transform .65s cubic-bezier(.22, .75, .28, 1);
+  [data-aos="rise"] { --entrance: translateY(22px) }
+  [data-aos="lift"] { --entrance: translateY(34px) scale(.97) }
+  [data-aos="pop"] {
+    --entrance: translateY(18px) scale(.88) rotate(-3deg);
+    --ease: cubic-bezier(.2, 1.28, .38, 1);
   }
-  [data-aos="rise"].aos-init:not(.aos-animate):not(:focus-within) {
-    opacity: 0;
-    transform: translateY(26px);
+  .aos-init:not(.aos-animate):not(:focus-within) { opacity: 0 }
+  .aos-animate:focus-within { opacity: 1 !important; transform: none !important }
+  .aos-animate {
+    animation: reveal .78s var(--ease, cubic-bezier(.2, .85, .25, 1)) var(--delay, 0s) backwards;
   }
-  .project.aos-animate:nth-child(2) { transition-delay: .12s }
+  .actions { --delay: .18s }
+  .socials { --delay: .3s }
+  .identity img { --delay: .14s }
+  .skills { --delay: .08s }
+}
+@media (min-width: 761px) {
+  .project:nth-child(2), #contactSection form { --delay: .12s }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }

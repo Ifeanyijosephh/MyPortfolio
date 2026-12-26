@@ -53,9 +53,9 @@ export default function ContactForm() {
   }
 
   return (
-    <section data-aos="rise" className="wrap block grid" id="contactSection">
+    <section className="wrap block grid" id="contactSection">
       <Freelance/>
-      <form onSubmit={sendEmail} onChange={() => setStatus('idle')}>
+      <form data-aos="rise" onSubmit={sendEmail} onChange={() => setStatus('idle')}>
         <label>Name<input name="from_name" autoComplete="name" required readOnly={sending} /></label>
         <label>Email<input type="email" name="from_email" autoComplete="email" required readOnly={sending} /></label>
         <label>Message<textarea name="message" rows={5} required readOnly={sending} /></label>

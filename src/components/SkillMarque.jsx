@@ -46,15 +46,15 @@ function SkillRow({ skills }) {
 export default function Skills() {
   const [paused, setPaused] = useState(false)
   return (
-    <section data-aos="rise" className="wrap block" id="skillSection">
-      <div className="skills-heading">
+    <section className="wrap block" id="skillSection">
+      <div className="skills-heading" data-aos="rise">
         <h2>Skills & tools<span>.</span></h2>
         <button className="motion-toggle" aria-label={paused ? 'Play scrolling' : 'Pause scrolling'}
           onClick={() => setPaused(!paused)}>
           {paused ? <Play size={18}/> : <Pause size={18}/>}
         </button>
       </div>
-      <div className={paused ? 'skills paused' : 'skills'}>
+      <div data-aos="lift" className={paused ? 'skills paused' : 'skills'}>
         {rows.map(row => <SkillRow key={row[0][0]} skills={row}/>)}
       </div>
     </section>

@@ -15,7 +15,7 @@ export default function Project() {
       <h2 data-aos="rise">Selected projects<span>.</span></h2>
       <div className="grid">
         {projects.map(({name, image, url, type, description}) =>
-          <a data-aos="rise" className="project" href={url} key={name} target="_blank" rel="noopener noreferrer">
+          <a data-aos="lift" className="project" href={url} key={name} target="_blank" rel="noopener noreferrer">
             <div className="preview"><img src={image} alt="" width="1920" height="1080"/></div>
             <h3>{name} <ArrowUpRight/></h3>
             <p>{description}</p>

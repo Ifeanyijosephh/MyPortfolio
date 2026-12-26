@@ -11,7 +11,7 @@ let initialized = false
 function initializeScrollEffects(main) {
   if (!main || initialized) return
   initialized = true
-  AOS.init({ once: true, offset: 45, disableMutationObserver: true })
+  AOS.init({ once: false, offset: -8, throttleDelay: 40, disableMutationObserver: true })
   document.fonts.ready.then(() => AOS.refresh())
 }
 
